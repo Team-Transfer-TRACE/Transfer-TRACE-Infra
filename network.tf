@@ -51,3 +51,16 @@ resource "google_compute_firewall" "iap_ssh" {
     ports    = ["22"]
   }
 }
+
+resource "google_compute_firewall" "https" {
+  name          = "transfer-trace-allow-https"
+  network       = google_compute_network.app.name
+  direction     = "INGRESS"
+  source_ranges = ["0.0.0.0/0"]
+  target_tags   = ["transfer-trace-app"]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["443"]
+  }
+}
