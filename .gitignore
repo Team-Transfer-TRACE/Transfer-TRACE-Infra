@@ -16,6 +16,14 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 
+# Local environment files and GCP credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+service-account.json
+application_default_credentials.json
+
 # Ignore override files as they are usually used to override resources locally and so
 # are not checked in
 override.tf
@@ -31,6 +39,15 @@ override.tf.json
 
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
 # example: *tfplan*
+*.tfplan
+*.tfplan.*
+*.plan
+plan.json
+tfplan*
+planout*
+
+# Safe, non-secret sample input
+!terraform.tfvars.example
 
 # Ignore CLI configuration files
 .terraformrc
@@ -45,3 +62,5 @@ terraform.rc
 
 # IDE
 .idea/
+
+docs
